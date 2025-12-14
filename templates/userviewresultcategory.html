@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Category Results | QuizMaster</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-light bg-white shadow-sm">
+        <div class="container-fluid px-4">
+            <span class="navbar-brand fw-bold text-primary">
+                QuizMaster
+            </span>
+            <a href="{{ url_for('userdashboard') }}" class="btn btn-outline-secondary btn-sm">
+                Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+
+        <div class="text-center mb-4">
+            <h3 class="fw-bold">My Category-wise Performance</h3>
+            <p class="text-muted">Track your performance across different topics</p>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body table-responsive">
+
+                <table class="table table-bordered table-hover text-center align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Category</th>
+                            <th>Attempts</th>
+                            <th>Best Score</th>
+                            <th>Average Score</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% if results %}
+                        {% for r in results %}
+                        <tr>
+                            <td>
+                                <span class="badge px-3 py-2
+                                    {% if r.category == 'html' %} bg-danger 
+                                    {% elif r.category == 'css' %} bg-primary
+                                    {% elif r.category == 'sql' %} bg-success
+                                    {% elif r.category == 'python' %} bg-warning text-dark
+                                    {% else %} bg-secondary {% endif %}
+                                ">
+                                    {{ r.category | upper }}
+                                </span>
+                            </td>
+
+                            <td>{{ r.attempts }}</td>
+                            <td class="fw-bold">{{ r.best_score }}</td>
+                            <td>{{ r.avg_score | round(2) }}</td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-muted">
+                                No quiz attempts yet
+                            </td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

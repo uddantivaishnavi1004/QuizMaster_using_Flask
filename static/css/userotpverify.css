@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e3f2fd, #f8fbff);
+}
+
+/* OTP CARD */
+.otp-card {
+    background: #ffffff;
+    padding: 40px 35px;
+    border-radius: 20px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+}
+
+/* OTP INPUT */
+.otp-input {
+    text-align: center;
+    font-size: 1.4rem;
+    letter-spacing: 10px;
+    padding: 14px;
+    border-radius: 14px;
+}
+
+.otp-input:focus {
+    border-color: #0d6efd;
+    box-shadow: none;
+}
+
+/* BUTTON */
+.otp-btn {
+    padding: 12px;
+    border-radius: 30px;
+    font-weight: 500;
+}
+
+/* LINKS */
+a {
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 576px) {
+    .otp-card {
+        padding: 30px 22px;
+    }
+}

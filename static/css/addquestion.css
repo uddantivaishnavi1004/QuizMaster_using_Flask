@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7fb;
+}
+
+/* CONTAINER */
+.add-question-container {
+    padding: 30px;
+}
+
+/* CARD */
+.add-question-card {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* FORM */
+.form-control,
+.form-select {
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: none;
+}
+
+/* BUTTON */
+.add-btn {
+    padding: 12px;
+    border-radius: 30px;
+    font-weight: 500;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .add-question-container {
+        padding: 15px;
+    }
+
+    .add-question-card {
+        padding: 25px;
+    }
+}

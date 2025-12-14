@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login | QuizMaster</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../static/css/adminlogin.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-light bg-white shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="#">
+            QuizMaster
+        </a>
+    </div>
+</nav>
+
+<!-- ADMIN LOGIN SECTION -->
+<section class="admin-login-section">
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100">
+            <div class="col-md-6 col-lg-4">
+
+                <div class="admin-login-card">
+                    <h2 class="text-center fw-bold mb-2">Admin Login</h2>
+                    <p class="text-center text-muted mb-4">
+                        Authorized access only
+                    </p>
+
+                    <!-- Flash Messages -->
+                    {% with messages = get_flashed_messages() %}
+                      {% if messages %}
+                        {% for message in messages %}
+                          <div class="alert alert-danger text-center">
+                              {{ message }}
+                          </div>
+                        {% endfor %}
+                      {% endif %}
+                    {% endwith %}
+
+                    <form method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label">Admin Email</label>
+                            <input type="email" name="email" class="form-control"
+                                   placeholder="Enter admin email" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Password</label>
+                            <input type="password" name="password" class="form-control"
+                                   placeholder="Enter password" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 admin-login-btn">
+                            Login
+                        </button>
+                    </form>
+                    <div class="text-center mt-3">
+                            <a href="{{url_for('adminforgotpassword')}}"
+                                class="text-decoration-none text-primary fw-semibold">
+                                Forgot Password?
+                            </a>
+                        </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

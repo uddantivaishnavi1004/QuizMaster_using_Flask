@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | QuizMaster</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../static/css/admindashboard.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold text-primary" href="#">QuizMaster Admin</a>
+
+            <div class="ms-auto">
+                <a href="{{url_for('adminlogout')}}" class="btn btn-outline-danger btn-sm">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- DASHBOARD -->
+    <section class="dashboard-section">
+        <div class="container-fluid">
+            <div class="row">
+
+                <!-- SIDEBAR -->
+                <aside class="col-md-3 col-lg-2 sidebar">
+                    <ul class="nav flex-column mt-4">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{{url_for('admindashboard')}}">
+                                Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{url_for('addquestion')}}">
+                                Add Questions
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{url_for('managequestions')}}">
+                                Manage Questions
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{url_for('adminviewresult')}}">
+                                View Results
+                            </a>
+                            <a class="nav-link" href="{{ url_for('adminviewresultcategory') }}">
+                                Category Wise Results
+                            </a>
+
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- MAIN CONTENT -->
+                <main class="col-md-9 col-lg-10 main-content">
+
+                    <!-- STATS -->
+                    <div class="row g-4 mt-4">
+                        <div class="col-md-4">
+                            <div class="stat-card">
+                                <h6>Total Users</h6>
+                                <h2>{{total_users}}</h2>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-card">
+                                <h6>Total Questions</h6>
+                                <h2>{{total_questions}}</h2>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-card">
+                                <h6>Total Quizzes Taken</h6>
+                                <h2>{{total_quizzes}}</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RECENT ACTIVITY -->
+                    <div class="card mt-5 shadow-sm">
+                        <div class="card-header bg-white fw-bold">
+                            Recent Quiz Activity
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Score</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% if recent_activity %}
+                                    {% for r in recent_activity %}
+                                    <tr>
+                                        <td>{{ r.username }}</td>
+                                        <td>{{ r.score }} / {{ r.total_question }}</td>
+                                        <td>{{ r.attempted_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                    {% else %}
+                                    <tr>
+                                        <td colspan="3" class="text-center text-muted">
+                                            No quiz activity yet
+                                        </td>
+                                    </tr>
+                                    {% endif %}
+                                </tbody>
+
+                            </table>
+                        </div>
+                    </div>
+
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

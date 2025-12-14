@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e3f2fd, #f8fbff);
+}
+
+/* LOGIN CARD */
+.admin-login-card {
+    background: #ffffff;
+    padding: 40px 35px;
+    border-radius: 20px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+}
+
+/* HEADINGS */
+.admin-login-card h2 {
+    font-size: 1.8rem;
+}
+
+.admin-login-card p {
+    font-size: 0.95rem;
+}
+
+/* FORM */
+.form-control {
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border-color: #0d6efd;
+}
+
+/* BUTTON */
+.admin-login-btn {
+    padding: 12px;
+    border-radius: 30px;
+    font-weight: 500;
+}
+
+/* LINKS */
+a {
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 576px) {
+    .admin-login-card {
+        padding: 30px 22px;
+    }
+}

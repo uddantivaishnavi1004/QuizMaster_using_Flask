@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7fb;
+}
+
+/* CONTAINER */
+.manage-container {
+    padding: 30px;
+}
+
+/* CARD */
+.manage-card {
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* TABLE */
+.table th {
+    font-weight: 600;
+    background-color: #f9fafb;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.question-text {
+    max-width: 450px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* BUTTONS */
+.btn-outline-primary,
+.btn-outline-danger {
+    border-radius: 20px;
+    padding: 4px 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .manage-container {
+        padding: 15px;
+    }
+
+    .question-text {
+        max-width: 200px;
+    }
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Certificate | QuizMaster</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #eef2f7;
+            padding: 40px;
+        }
+
+        .certificate-wrapper {
+            display: flex;
+            justify-content: center;
+        }
+
+        .certificate {
+            width: 900px;              /* ✅ resized width */
+            background: #ffffff;
+            border: 10px solid #0d6efd;
+            padding: 40px 50px;
+            text-align: center;
+        }
+
+        .logo {
+            margin-bottom: 20px;
+        }
+
+        .logo img {
+            width: 120px;             /* ✅ logo size */
+            height: auto;
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #0d6efd;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #000;
+        }
+
+        .content {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .categories {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .footer {
+            font-size: 14px;
+            color: #555;
+            margin-top: 40px;
+        }
+
+        .actions {
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 8px;
+            background: #0d6efd;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="certificate-wrapper">
+    <div class="certificate">
+
+        <!-- ✅ LOGO -->
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/quizmaster_logo.png') }}" alt="QuizMaster Logo">
+        </div>
+
+        <h1>Certificate of Completion</h1>
+
+        <div class="subtitle">
+            This certificate is proudly presented to
+        </div>
+
+        <div class="name">
+            {{ username }}
+        </div>
+
+        <div class="content">
+            for successfully completing all quiz categories
+        </div>
+
+        <div class="categories">
+            HTML • CSS • SQL • Python
+        </div>
+
+        <div class="footer">
+            QuizMaster Online Quiz Platform <br>
+            🎉 Congratulations on your achievement! 🎉
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="actions">
+            <a href="{{ url_for('download_certificate') }}" class="btn">
+                Download as PDF
+            </a>
+
+            <a href="{{ url_for('userdashboard') }}" class="btn btn-secondary">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
